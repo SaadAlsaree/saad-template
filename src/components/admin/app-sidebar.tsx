@@ -22,21 +22,17 @@ import {
 } from "@/components/ui/sidebar"
 import { useLayout } from "@/contexts/layout-context"
 import { useI18n } from "@/components/providers/i18n-provider"
+import { useNavItems } from "@/config/nav-config"
+import { Icons } from "@/components/icons"
 
 export function AppSidebar() {
   const pathname = usePathname()
   const { t } = useI18n()
+  const navigation = useNavItems()
   const { settings } = useLayout()
   const sidebarSide = settings.direction === "rtl" ? "right" : "left" as const
   const sidebarVariant = settings.variant as "sidebar" | "floating" | "inset"
   const sidebarCollapsible = settings.collapsible as "offcanvas" | "icon" | "none"
-
-  const navigation = [
-    { title: t("dashboard.overview"), href: "/", icon: LayoutDashboard },
-    { title: t("users.title"), href: "/users", icon: Users },
-    { title: t("data.title"), href: "/data", icon: Table },
-    { title: t("settings.title"), href: "/settings", icon: Settings }
-  ]
 
   return (
     <Sidebar variant={sidebarVariant} side={sidebarSide} collapsible={sidebarCollapsible}>
@@ -49,7 +45,7 @@ export function AppSidebar() {
                   <LayoutDashboard className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-semibold">Admin Template</span>
+                  <span className="font-semibold">{t("platform")}</span>
                 </div>
               </Link>
             </SidebarMenuButton>
@@ -62,12 +58,12 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {navigation.map((item) => {
-                const Icon = item.icon
-                const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+                const Icon = item.icon ? Icons[item.icon] : LayoutDashboard
+                const isActive = pathname === item.url || (item.url !== "/" && pathname.startsWith(item.url))
                 return (
-                  <SidebarMenuItem key={item.href}>
+                  <SidebarMenuItem key={item.url}>
                     <SidebarMenuButton asChild isActive={isActive} tooltip={item.title}>
-                      <Link href={item.href}>
+                      <Link href={item.url}>
                         <Icon />
                         <span>{item.title}</span>
                       </Link>

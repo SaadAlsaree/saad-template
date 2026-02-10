@@ -16,8 +16,11 @@ const resources = {
         delete: "Delete",
         edit: "Edit",
         add: "Add",
-        export: "Export",
-        reset: "Reset"
+        reset: "Reset",
+        workspaces: "Workspaces",
+        teams: "Teams",
+        product: "Product",
+        kanban: "Kanban"
       },
       dashboard: {
         title: "Dashboard",
@@ -74,7 +77,11 @@ const resources = {
           theme: "Theme",
           sidebar: "Sidebar Style",
           layout: "Layout Mode",
-          direction: "Direction"
+          direction: "Direction",
+          mainColor: "Main Color",
+          radius: "Radius",
+          fontSize: "Font Size",
+          fontType: "Font Type"
         },
         theme: {
           system: "System",
@@ -106,10 +113,10 @@ const resources = {
         changePassword: "Update Password",
         saveChanges: "Save Changes",
         savePreferences: "Save Preferences",
-        newEmail: "New Email",
-        currentPassword: "Current Password",
         newPassword: "New Password",
-        confirmPassword: "Confirm Password"
+        confirmPassword: "Confirm Password",
+        readingMode: "Reading Mode",
+        stopReadingMode: "Stop Reading Mode"
       },
       platform: "Platform"
     }
@@ -126,8 +133,11 @@ const resources = {
         delete: "حذف",
         edit: "تعديل",
         add: "إضافة",
-        export: "تصدير",
-        reset: "إعادة تعيين"
+        reset: "إعادة تعيين",
+        workspaces: "مساحات العمل",
+        teams: "الفرق",
+        product: "المنتجات",
+        kanban: "كانبان"
       },
       dashboard: {
         title: "لوحة التحكم",
@@ -184,7 +194,11 @@ const resources = {
           theme: "السمة",
           sidebar: "نمط الشريط الجانبي",
           layout: "نمط التخطيط",
-          direction: "الاتجاه"
+          direction: "الاتجاه",
+          mainColor: "اللون الرئيسي",
+          radius: "نصف القطر",
+          fontSize: "حجم الخط",
+          fontType: "نوع الخط"
         },
         theme: {
           system: "النظام",
@@ -219,7 +233,9 @@ const resources = {
         newEmail: "البريد الإلكتروني الجديد",
         currentPassword: "كلمة المرور الحالية",
         newPassword: "كلمة المرور الجديدة",
-        confirmPassword: "تأكيد كلمة المرور"
+        confirmPassword: "تأكيد كلمة المرور",
+        readingMode: "وضع القراءة",
+        stopReadingMode: "إيقاف وضع القراءة"
       },
       platform: "المنصة"
     }

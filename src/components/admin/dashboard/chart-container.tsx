@@ -13,9 +13,9 @@ interface ChartContainerProps {
   className?: string
 }
 
-const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#8884D8"]
+const COLORS = ["var(--primary)", "oklch(0.65 0.15 200)", "oklch(0.75 0.15 150)", "oklch(0.80 0.15 100)", "oklch(0.85 0.15 50)"]
 
-export function ChartContainerCustom({ title, data, type, color = "#0088FE", className }: ChartContainerProps) {
+export function ChartContainerCustom({ title, data, type, color = "var(--primary)", className }: ChartContainerProps) {
   const chartConfig = {
     value: {
       label: "Value",
@@ -39,7 +39,7 @@ export function ChartContainerCustom({ title, data, type, color = "#0088FE", cla
                 labelLine={false}
                 label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                 outerRadius={80}
-                fill="#8884d8"
+                fill="var(--primary)"
                 dataKey="value"
               >
                 {data.map((entry, index) => (
@@ -66,15 +66,15 @@ export function ChartContainerCustom({ title, data, type, color = "#0088FE", cla
               <Line
                 type="monotone"
                 dataKey="value"
-                stroke={color}
+                stroke="var(--color-value)"
                 strokeWidth={2}
-                dot={{ fill: color }}
+                dot={{ fill: "var(--color-value)" }}
               />
               <ChartTooltip content={<ChartTooltipContent />} />
             </LineChart>
           ) : (
             <BarChart data={data}>
-              <Bar dataKey="value" fill={color} radius={[4, 4, 0, 0]} />
+              <Bar dataKey="value" fill="var(--color-value)" radius={[4, 4, 0, 0]} />
               <ChartTooltip content={<ChartTooltipContent />} />
             </BarChart>
           )}

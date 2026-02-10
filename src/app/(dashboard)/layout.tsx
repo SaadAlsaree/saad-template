@@ -1,6 +1,6 @@
 "use client"
 
-import { DashboardLayout } from "@/components/layout/dashboard-layout"
+import { DashboardLayout } from "@/components/layout/layout"
 
 export default function DashboardRootLayout({
   children,
