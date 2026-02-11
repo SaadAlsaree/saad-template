@@ -9,6 +9,8 @@ import { UserProvider } from "@/contexts/user-context"
 import { LayoutProvider } from "@/contexts/layout-context"
 import { I18nProvider } from "@/components/providers/i18n-provider"
 import { DirectionProvider } from "@/components/ui/direction"
+import { Toaster } from "@/components/ui/sonner"
+import { AppLoadingBar } from "@/components/app-loading-bar"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -61,6 +63,7 @@ export default function RootLayout({
   return (
     <html lang="ar" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} ${cairoPlay.variable} ${amiri.variable} ${notoNaskh.variable} ${tajawal.variable} antialiased`}>
       <body>
+        <AppLoadingBar />
         <I18nProvider>
           <DirectionProvider>
           <ThemeProvider
@@ -73,6 +76,7 @@ export default function RootLayout({
               <AppProvider>
                 <UserProvider>
                   {children}
+                  <Toaster />
                 </UserProvider>
               </AppProvider>
             </LayoutProvider>

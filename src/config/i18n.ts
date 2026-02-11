@@ -44,6 +44,8 @@ const resources = {
         status: "Status",
         actions: "Actions",
         createdAt: "Created At",
+        noUsers: "No users found",
+        noUsersDescription: "Try adjusting your search or add a new user",
         roles: {
           admin: "Admin",
           user: "User",
@@ -62,6 +64,8 @@ const resources = {
         customer: "Customer",
         amount: "Amount",
         date: "Date",
+        noResults: "No results found",
+        noResultsDescription: "Try adjusting your search or filters",
         invoiceStatuses: {
           paid: "Paid",
           pending: "Pending",
@@ -161,6 +165,8 @@ const resources = {
         status: "الحالة",
         actions: "الإجراءات",
         createdAt: "تاريخ الإنشاء",
+        noUsers: "لم يتم العثور على مستخدمين",
+        noUsersDescription: "حاول تعديل البحث أو إضافة مستخدم جديد",
         roles: {
           admin: "مدير",
           user: "مستخدم",
@@ -179,6 +185,8 @@ const resources = {
         customer: "العميل",
         amount: "المبلغ",
         date: "التاريخ",
+        noResults: "لم يتم العثور على نتائج",
+        noResultsDescription: "حاول تعديل البحث أو الفلاتر",
         invoiceStatuses: {
           paid: "مدفوع",
           pending: "قيد الانتظار",
